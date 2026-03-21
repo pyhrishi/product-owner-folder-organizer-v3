@@ -36,7 +36,13 @@ The Elite Product Owner Downloads Organizer is a zero-dependency PowerShell scri
 - **Story 2.2:** As a user, I want a Dry Run toggle to simulate execution without shifting physical bytes, establishing system trust.
 - **Story 2.3:** As a user, I need comprehensive timestamped logging for every system move (`Moved`, `Renamed`, `Skipped`, `Error`).
 
-## 4. Acceptance Criteria (Example: Story 1.2 - Semantic Context Routing)
+## 4. Metrics & KPIs
+To ensure this script successfully drives organizational efficiency, adoption will be evaluated against the following criteria:
+- **Efficiency KPI:** Decrease average "Time-to-Find" for specific sprint artifacts from ~3 minutes to <15 seconds (91% reduction).
+- **Adoption KPI:** 100% of newly downloaded `.pdf`, `.docx`, and `.csv` files routed successfully without triggering the "Misc Archive" fallback logic.
+- **Safety KPI:** Absolute `0` data loss incidents or accidental overwrites during execution.
+
+## 5. Acceptance Criteria (Example: Story 1.2 - Semantic Context Routing)
 - **Given** that a user has a file named `Product2_Business_Blueprint.pdf` in the OS Downloads folder,
 - **When** the `advanced_organizer_v3.ps1` executes,
 - **Then** the file is detected as belonging to `Product2` (via Product Key parsing), categorized as a `PRD` (via semantic keyword `blueprint` on `.pdf` extensions), and moved to physical path `Product_Workspace/Products/Product2/PRD`.

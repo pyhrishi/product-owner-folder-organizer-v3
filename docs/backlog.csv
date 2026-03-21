@@ -1,0 +1,7 @@
+Issue Key,Issue Type,Summary,Story Points,Priority,Status,Acceptance Criteria
+PO-101,Epic,"Intelligent File Inference Engine",,High,In Progress,"Support semantic parsing and Regex binning."
+PO-102,Story,"Semantic mapping for Sprint artifacts",3,High,To Do,"Given a sprint update PDF, when script runs, then move to Sprints/Sprint_XX/ folder."
+PO-103,Story,"Detect 'Architecture' keywords across Product 1 and 2",5,Medium,To Do,"Files containing 'architecture' must land in Architecture folder, not Misc Docs."
+PO-104,Epic,"Zero-Loss Integrity Protocol",,Highest,In Progress,"All script actions must be non-destructive."
+PO-105,Story,"Implement file collision suffix incrementer (-1, -2)",8,Highest,Done,"If file exists, append numerical suffix before Move-Item executes."
+PO-106,Story,"Add Dry-Run toggle logic for safe previews",3,Medium,Done,"When $dryRun=$true, output log array but execute zero Move-Item calls."
