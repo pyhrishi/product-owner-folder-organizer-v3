@@ -1,61 +1,66 @@
 # 📂 Elite Product Owner Downloads Organizer v3
 
+> 💡 **Product Owner Portfolio Note:** This repository includes a full [Product Requirements Document (PRD)](PRD.md), an [Architecture Diagram](ARCHITECTURE.md), and [Agile Issue Templates](.github/ISSUE_TEMPLATE) to demonstrate end-to-end product lifecycle ownership.
+
+*(⬇️ **Action Required:** Replace the link below with your actual 60-second Loom recording of the script in action ⬇️)*
+
+[![Watch the Demo](https://img.shields.io/badge/🎥_Watch_Product_Demo-Click_Here-blue?style=for-the-badge)](https://www.loom.com/share/your-loom-video-id-here) 
+
+---
+
 **One command to turn your chaotic Downloads folder into a structured Product Workspace.**
 
 Built for Product Owners, PMs, and anyone juggling PRDs, sprint sheets, architecture docs, presentations, and build artifacts across multiple products — all landing in the same messy Downloads folder.
 
 ---
 
-## The Problem
+## 🌍 Product Vision & Value Proposition
 
-Product Owners download *everything* — sprint PDFs, architecture docs, competitor research, invoices, mockups, code bundles, presentations. Windows dumps it all into one flat folder. Finding that one PRD from last week means scrolling through 200+ files.
+**The Vision:** To build the most effortless, zero-config local file orchestration tool that seamlessly identifies and categorizes a Product Owner's daily digital clutter into a perfectly structured, product-aware workspace.
 
-## The Solution
+**Value Proposition:** Product Management relies heavily on speed and organization. By automating the categorization of incoming downloads—such as PRDs, sprint daily sheets, code bundles, and invoices—this tool saves PMs hours of manual sorting per week, eliminating "search fatigue" and ensuring critical product artifacts are instantly routed to the correct project folder.
 
-Drop this script in your Downloads folder and run it. It scans every file, identifies what it is based on filename patterns and file type, and moves it into a clean, product-aware workspace:
+## 🎯 Problem Statement & Target Audience
 
-```
-Downloads/
-├── Product_Workspace/
-│   ├── Products/
-│   │   ├── Fraud_Fighter/
-│   │   │   ├── PRD/
-│   │   │   ├── Architecture/
-│   │   │   ├── Data/CSV/
-│   │   │   ├── Data/Excel/
-│   │   │   ├── UI/
-│   │   │   ├── Presentations/
-│   │   │   ├── Research/
-│   │   │   ├── Docs/
-│   │   │   ├── Working_Files/
-│   │   │   └── Builds_Archives/
-│   │   ├── Transact_Comply/
-│   │   ├── PreScreening/
-│   │   ├── EntityHero/
-│   │   └── Adverse_Press_Coverage/
-│   ├── Sprints/
-│   │   ├── Sprint_01/Daily_Updates/
-│   │   ├── Sprint_01/Sprint_Sheet/
-│   │   └── Sprint_Master/
-│   ├── Analytics/CSV/
-│   ├── Analytics/Excel/
-│   ├── UI_UX/Logos/
-│   ├── UI_UX/Screenshots/
-│   ├── UI_UX/Recordings/
-│   ├── Presentations/Misc/
-│   ├── Technical_Docs/
-│   ├── Working_Files/
-│   ├── Research/
-│   ├── Admin/
-│   ├── Installers/
-│   ├── Archive/Compressed/
-│   ├── Archive/Misc/
-│   └── _Logs/
-```
+**The Problem:** Modern day PM workflows involve continuously downloading diverse file types (PDFs, Excel sheets, videos, PPTXs) tailored across several simultaneous product lines. The native OS "Downloads" folder becomes a digital junkyard. Finding that one specific "Sprint 3 Architecture Review" from last week requires scrolling through hundreds of unrelated files.
+
+**The Target Audience:**
+- **The Scaled Agile PM:** Managing multiple products simultaneously (e.g., `Product1`, `Product2`) who needs rigorous separation of concerns.
+- **The Execution Specialist:** Handling high volumes of sprint files, invoices, and analytics logs that require immediate routing to respective folders.
+
+## ✨ Key Product Features & User Journeys
+
+### 1. The Two-Pass Routing Engine (Classification Flow)
+- **Pre-cleaning Protocol:** The engine first strips OS-generated duplicate suffixes (e.g., `report (2).pdf` drops to `report.pdf`) and calculates safe renaming collisions.
+- **Intelligent Routing:** Files are routed based on a tripartite taxonomy layer:
+  - **Product Detection:** Using RegEx (e.g., identifying `product1`, `p2_`, `product3`), the system bins files into the overarching product workspace.
+  - **Contextual Intent Detection:** Using semantic keywords (`architecture`, `prd`, `invoice`, `sprint update`), the file is categorized internally (e.g., `Products/Product1/PRD/`).
+  - **Type Inference Fallback:** Final sorting by extension (`.xlsx`, `.pdf`, `.mp4`) when intent keywords are absent.
+
+### 2. Auto-Sprint Sheet Sorter (Agile Flow)
+- Dynamic parsing of sprint increments (e.g., `Sprint 3 Daily Update.csv` is mapped perfectly to `/Sprints/Sprint_03/Daily_Updates/`).
+
+### 3. Non-Destructive Operation Design (Trust & Safety)
+- The script never executes a `Delete` operation natively. It utilizes an incremental suffixing engine for collisons (e.g., `report-2.pdf`), guaranteeing absolutely zero data loss. 
+
+## 🛣️ Product Strategy & Roadmap
+
+| Phase | Theme | Key Features & Deliverables | Product Goal |
+| :--- | :--- | :--- | :--- |
+| **Phase 1: MVP & Utility (Current)** | Core File Routing | • RegEx File Inference<br>• Collision-Safe Moving<br>• Subfolder Bootstrapping | Prove the value proposition by eliminating 90%+ of manual sorting via a lightweight `.ps1` zero-install script. |
+| **Phase 2: UI & Accessibility** | Cross-Platform Extensibility | • Electron or Tauri GUI App<br>• Drag-and-drop workspace definition<br>• Real-time file hooking (Watch mode) | Expand beyond technical Power Users to any product professional requiring organization without touching code. |
+| **Phase 3: AI Integration** | Smart Categorization | • LLM-based PDF inspection to determine intent<br>• Auto-generating summarizations of dumped files | Evolve from structural routing to semantic triage for unmatched file discovery. |
+
+## 🛠️ Technical Architecture & UX Highlights
+
+From a product management perspective, PowerShell was chosen specifically to reduce friction:
+- **Zero-Dependency Core:** Using raw Windows PowerShell means `0` install time. No Node.js runtimes or Python pip requirements. Run out of the box on 99% of corporate enterprise Windows laptops.
+- **Dry-Run Validations:** Provides a built-in `-dryRun` boolean toggle allowing users to simulate the entire sorting log without a single byte of data shifting—crucial for enterprise trust.
+- **Extensible Dictionary State:** Adding new product funnels only requires a one-line addition to the core `$folders` state map.
 
 ---
 
-## Quick Start
+## 💻 Developer Getting Started
 
 ### 1. Download the script
 
@@ -71,139 +76,18 @@ powershell -ExecutionPolicy Bypass -File advanced_organizer_v3.ps1
 
 That's it. Check `Downloads\Product_Workspace\` for your organized files.
 
-### 3. (Optional) Preview first with Dry Run
+### 3. (Optional) Customizing Products
 
-Want to see what *would* happen before moving anything? Open the script and set:
-
+In the script, find the `Get-ProductKey` method and insert your taxonomy:
 ```powershell
-$dryRun = $true
+    if ($Name -match '(?i)your[\s\-_]?product') {
+        return "Your_Product"
+    }
 ```
-
-Run it again. The log will show every planned move without touching a single file.
+Add the target to `$folders` array to register the physical subfolders!
 
 ---
 
-## How It Works
-
-### Smart File Routing
-
-The organizer uses a **two-pass** approach:
-
-1. **Pre-clean** — Strips Windows duplicate suffixes like `report (2).pdf` → `report.pdf` (with collision-safe renaming if the original already exists)
-2. **Classify & Move** — Each file is routed based on a combination of:
-   - **Product detection** — Filenames containing product names (e.g., `fraud_fighter`, `ff_`, `transact_comply`) are routed to the correct product subfolder
-   - **Content type keywords** — Terms like `architecture`, `prd`, `blueprint`, `invoice`, `sprint` determine the specific subfolder
-   - **File extension** — `.pdf`, `.docx`, `.pptx`, `.xlsx`, `.exe`, `.svg`, etc. each have smart default destinations
-   - **Sprint parsing** — Files named `Sprint 3 Daily Update.pdf` are auto-sorted into `Sprints/Sprint_03/Daily_Updates/`
-
-### Supported Products
-
-| Keyword Pattern | Workspace Folder |
-|---|---|
-| `fraud fighter`, `ff_`, `fraudfighter` | `Products/Fraud_Fighter/` |
-| `transact comply`, `transactcomply` | `Products/Transact_Comply/` |
-| `prescreening` | `Products/PreScreening/` |
-| `entityhero` | `Products/EntityHero/` |
-| `adverse press` | `Products/Adverse_Press_Coverage/` |
-
-### File Type Routing
-
-| Extension | Default Destination | With Product Match |
-|---|---|---|
-| `.pdf` | `Research/` | `Products/{name}/Research/` |
-| `.docx`, `.doc` | `Docs/Misc/` | `Products/{name}/Docs/` |
-| `.pptx`, `.ppt` | `Presentations/Misc/` | `Products/{name}/Presentations/` |
-| `.xlsx`, `.csv` | `Analytics/` | `Products/{name}/Data/` |
-| `.png`, `.jpg`, `.webp` | `UI_UX/Screenshots/` | `Products/{name}/UI/` |
-| `.svg`, `.eps` | `UI_UX/Logos/` | — |
-| `.exe`, `.msi`, `.vsix` | `Installers/` | — |
-| `.zip`, `.rar`, `.7z` | `Archive/Compressed/` | `Products/{name}/Builds_Archives/` |
-| `.py`, `.js`, `.ts`, `.html`, `.json`, `.md` | `Working_Files/` | `Products/{name}/Working_Files/` |
-| `.mp4`, `.mov`, `.avi` | `UI_UX/Recordings/` | — |
-
-PDF and Word files with keywords like `architecture`, `prd`, `blueprint`, `invoice` are further sorted into specialized subfolders.
-
-### Collision Safety
-
-If a file with the same name already exists at the destination, the organizer appends an incrementing suffix (`report-2.pdf`, `report-3.pdf`) — no overwrites, no data loss.
-
-### Logging
-
-Every run generates a timestamped log at:
-
-```
-Product_Workspace/_Logs/organizer_2025-03-20_14-30-00.log
-```
-
-Each entry includes the action taken (`MOVED`, `RENAMED`, `SKIPPED`, `ERROR`) with full source and destination paths.
-
----
-
-## Customization
-
-### Add a new product
-
-In the `Get-ProductKey` function, add a new regex block:
-
-```powershell
-if ($Name -match '(?i)your[\\s\\-_]?product') {
-    return "Your_Product"
-}
-```
-
-Then add the corresponding folder paths to the `$folders` array:
-
-```powershell
-"Products\\Your_Product\\PRD",
-"Products\\Your_Product\\Docs",
-"Products\\Your_Product\\Research",
-# ... add whatever subfolders you need
-```
-
-### Change the workspace location
-
-By default, the workspace is created inside Downloads. To change it, modify:
-
-```powershell
-$workspace = Join-Path $downloads "Product_Workspace"
-```
-
-### Add new file routing rules
-
-The `Get-DestinationForFile` function is the single routing table. Add new conditions anywhere in the chain — product-specific overrides go near the top, generic fallbacks at the bottom.
-
----
-
-## Requirements
-
-- **OS**: Windows 10 / 11
-- **PowerShell**: 5.1+ (ships with Windows)
-- **Permissions**: No admin rights needed — the script only touches your Downloads folder
-
----
-
-## FAQ
-
-**Will it move files from subfolders inside Downloads?**
-No. It processes only top-level files in the Downloads directory. Existing subfolders (other than `Product_Workspace`) are moved to `Archive/Misc/` or the matching product's `Working_Files/`.
-
-**What if I run it twice?**
-Safe to do. Files already inside `Product_Workspace` are skipped. The script itself is also excluded from processing.
-
-**Can I undo a run?**
-Check the log file — it records every move with full paths. You can trace any file back to its original location.
-
-**Does it delete anything?**
-Never. Files are only moved or renamed, never deleted.
-
----
-
-## License
+## 📄 License
 
 MIT
-
----
-
-## Contributing
-
-This tool was built for a specific Product Owner workflow. If you're adapting it for your own team or product suite, fork away. PRs that improve the core routing logic, add new file-type handling, or improve Windows compatibility are welcome.

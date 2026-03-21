@@ -109,24 +109,24 @@ function Normalize-SprintNumber {
 function Get-ProductKey {
     param([string]$Name)
 
-    if ($Name -match '(?i)fraud[\s\-_]?fighter|^ff[\s\-_]| fraud fighter |^ff\b|^fraudfighter') {
-        return "Fraud_Fighter"
+    if ($Name -match '(?i)product[\s\-_]?1|^p1[\s\-_]| product 1 |^p1\b|^product1') {
+        return "Product1"
     }
 
-    if ($Name -match '(?i)transact[\s\-_]?comply|transactcomply') {
-        return "Transact_Comply"
+    if ($Name -match '(?i)product[\s\-_]?2|^p2[\s\-_]| product 2 |^p2\b|^product2') {
+        return "Product2"
     }
 
-    if ($Name -match '(?i)prescreening') {
-        return "PreScreening"
+    if ($Name -match '(?i)product[\s\-_]?3|^p3[\s\-_]| product 3 |^p3\b|^product3') {
+        return "Product3"
     }
 
-    if ($Name -match '(?i)entityhero') {
-        return "EntityHero"
+    if ($Name -match '(?i)product[\s\-_]?4|^p4[\s\-_]| product 4 |^p4\b|^product4') {
+        return "Product4"
     }
 
-    if ($Name -match '(?i)adverse[\s\-_]?press') {
-        return "Adverse_Press_Coverage"
+    if ($Name -match '(?i)product[\s\-_]?5|^p5[\s\-_]| product 5 |^p5\b|^product5') {
+        return "Product5"
     }
 
     return $null
@@ -290,34 +290,34 @@ function Get-DestinationForFile {
 $folders = @(
     "_Logs",
     "_Input_Reference",
-    "Products\Fraud_Fighter\PRD",
-    "Products\Fraud_Fighter\Architecture",
-    "Products\Fraud_Fighter\Data\CSV",
-    "Products\Fraud_Fighter\Data\Excel",
-    "Products\Fraud_Fighter\UI",
-    "Products\Fraud_Fighter\Presentations",
-    "Products\Fraud_Fighter\Research",
-    "Products\Fraud_Fighter\Docs",
-    "Products\Fraud_Fighter\Working_Files",
-    "Products\Fraud_Fighter\Builds_Archives",
+    "Products\Product1\PRD",
+    "Products\Product1\Architecture",
+    "Products\Product1\Data\CSV",
+    "Products\Product1\Data\Excel",
+    "Products\Product1\UI",
+    "Products\Product1\Presentations",
+    "Products\Product1\Research",
+    "Products\Product1\Docs",
+    "Products\Product1\Working_Files",
+    "Products\Product1\Builds_Archives",
 
-    "Products\Transact_Comply\PRD",
-    "Products\Transact_Comply\Data\CSV",
-    "Products\Transact_Comply\Data\Excel",
-    "Products\Transact_Comply\Presentations",
-    "Products\Transact_Comply\Research",
-    "Products\Transact_Comply\Docs",
-    "Products\Transact_Comply\Builds_Archives",
+    "Products\Product2\PRD",
+    "Products\Product2\Data\CSV",
+    "Products\Product2\Data\Excel",
+    "Products\Product2\Presentations",
+    "Products\Product2\Research",
+    "Products\Product2\Docs",
+    "Products\Product2\Builds_Archives",
 
-    "Products\PreScreening\Presentations",
-    "Products\PreScreening\Research",
-    "Products\PreScreening\Docs",
+    "Products\Product3\Presentations",
+    "Products\Product3\Research",
+    "Products\Product3\Docs",
 
-    "Products\EntityHero\Presentations",
-    "Products\EntityHero\Research",
+    "Products\Product4\Presentations",
+    "Products\Product4\Research",
 
-    "Products\Adverse_Press_Coverage\Working_Files",
-    "Products\Adverse_Press_Coverage\Builds_Archives",
+    "Products\Product5\Working_Files",
+    "Products\Product5\Builds_Archives",
 
     "Sprints",
     "Analytics\CSV",
